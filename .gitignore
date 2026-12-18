@@ -1,0 +1,44 @@
+# Nuxt dev/build outputs
+.output
+.nuxt
+.nitro
+.cache
+
+# 本地构建产物
+/dist/
+
+# Node modules
+node_modules
+
+# Logs
+*.log*
+logs
+
+# Misc
+.DS_Store
+*.swp
+.idea
+.vscode
+.claude/settings.local.json
+
+# Local env files
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.pfx
+*.key
+
+# 数据文件（数据库）
+/data/
+
+# 上传文件（仅忽略项目根目录，不忽略服务端源码目录 server/routes/uploads）
+/uploads/
+
+# TypeScript
+*.tsbuildinfo
+
+# Test
+coverage
+.nyc_output

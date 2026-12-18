@@ -1,0 +1,997 @@
+@import url("https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Ma+Shan+Zheng&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ========== 强制亮色模式，阻止浏览器暗色转换 ========== */
+:root {
+    color-scheme: light only;
+}
+
+/* ========== 可爱手账风格 - 设计系统 ========== */
+:root {
+    /* 背景色 - 温暖奶油色系 */
+    --bg-cream: #f5ede3;
+    --bg-cream-light: #faf6f1;
+    --bg-card: #fffcf8;
+    --bg-card-alt: #fff9f0;
+    --bg-paper: #fffef9;
+
+    /* 贴纸颜色 - 柔和可爱 */
+    --sticker-pink: #ffe8ee;
+    --sticker-blue: #e8f4ff;
+    --sticker-yellow: #fff8e1;
+    --sticker-green: #e8f5e9;
+    --sticker-purple: #f3e8ff;
+    --sticker-orange: #fff3e8;
+    --sticker-peach: #ffede8;
+
+    /* 和纸胶带颜色 */
+    --tape-pink: rgba(255, 182, 193, 0.8);
+    --tape-blue: rgba(173, 216, 230, 0.8);
+    --tape-yellow: rgba(255, 245, 180, 0.8);
+    --tape-mint: rgba(180, 230, 210, 0.8);
+    --tape-purple: rgba(220, 200, 255, 0.8);
+
+    /* 文字颜色 */
+    --text-primary: #5d4e37;
+    --text-secondary: #8b7355;
+    --text-light: #b8a898;
+    --text-accent: #e8836b;
+    --text-pink: #e57b94;
+
+    /* 狗爪印颜色 */
+    --paw-color: rgba(200, 180, 160, 0.08);
+    --paw-color-alt: rgba(220, 200, 180, 0.06);
+
+    /* 装饰颜色 */
+    --pin-red: #e74c3c;
+    --pin-yellow: #f1c40f;
+    --pin-blue: #3498db;
+    --pin-green: #2ecc71;
+    --clip-gold: #d4a574;
+    --clip-silver: #bdc3c7;
+
+    /* 阴影 - 更柔和 */
+    --shadow-soft: 0 2px 10px rgba(93, 78, 55, 0.08);
+    --shadow-card: 0 4px 20px rgba(93, 78, 55, 0.1);
+    --shadow-card-hover: 0 8px 30px rgba(93, 78, 55, 0.15);
+    --shadow-sticker: 2px 3px 8px rgba(93, 78, 55, 0.12);
+    --shadow-sticker-hover: 4px 6px 16px rgba(93, 78, 55, 0.18);
+    --shadow-tape: 1px 1px 3px rgba(0, 0, 0, 0.08);
+
+    /* 圆角 */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-xl: 30px;
+}
+
+@layer base {
+    html {
+        overflow-y: scroll;
+    }
+
+    body {
+        @apply antialiased overflow-x-hidden;
+        font-family: "ZCOOL KuaiLe", cursive;
+        color: var(--text-primary);
+        background: var(--bg-cream);
+    }
+}
+
+/* 狗爪印背景已改用 PawPrints 组件 */
+
+@layer utilities {
+    /* 手写风格标题 - 作为工具类 */
+    .font-handwriting {
+        font-family: "Ma Shan Zheng", cursive;
+    }
+
+    /* 边框宽度 */
+    .border-3 {
+        border-width: 3px;
+    }
+}
+
+/* 全局滚动条 - 可爱风格 */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-cream);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--tape-pink), var(--tape-purple));
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #ffb6c1, #dda0dd);
+}
+
+/* ========== 页面转场动画 ========== */
+.page-flip-enter-active {
+    animation: page-flip-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.page-flip-leave-active {
+    animation: page-flip-out 0.3s ease-in;
+}
+
+@keyframes page-flip-in {
+    0% {
+        opacity: 0;
+        transform: translateX(30px) rotateY(-5deg);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0) rotateY(0);
+    }
+}
+
+@keyframes page-flip-out {
+    0% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+}
+
+/* 淡入淡出 */
+.fade-enter-active,
+.fade-leave-active {
+    transition: opacity 0.3s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+    opacity: 0;
+}
+
+/* 弹跳进入 */
+.bounce-enter-active {
+    animation: bounce-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes bounce-in {
+    0% {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* 贴纸粘贴动画 */
+.sticker-enter-active {
+    animation: sticker-stick 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes sticker-stick {
+    0% {
+        opacity: 0;
+        transform: scale(1.2) rotate(5deg);
+    }
+    60% {
+        transform: scale(0.95) rotate(-2deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(var(--rotation, 0deg));
+    }
+}
+
+/* 列表项依次进入 */
+.list-stagger-enter-active {
+    animation: sticker-stick 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+    animation-delay: calc(var(--index, 0) * 0.08s);
+}
+
+/* ========== 贴纸卡片 ========== */
+.sticker-card {
+    position: relative;
+    padding: 1.25rem;
+    background: var(--bg-paper);
+    border-radius: 4px;
+    box-shadow: var(--shadow-sticker);
+    transform: rotate(var(--rotation, 0deg));
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.sticker-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 4px;
+    background: inherit;
+    z-index: -1;
+}
+
+/* 不规则边缘效果 */
+.sticker-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: inherit;
+    border-radius: 4px;
+    clip-path: polygon(
+        0% 2%,
+        3% 0%,
+        7% 1%,
+        12% 0%,
+        18% 2%,
+        25% 0%,
+        32% 1%,
+        40% 0%,
+        48% 2%,
+        55% 0%,
+        62% 1%,
+        70% 0%,
+        78% 2%,
+        85% 0%,
+        92% 1%,
+        97% 0%,
+        100% 2%,
+        100% 98%,
+        97% 100%,
+        92% 99%,
+        85% 100%,
+        78% 98%,
+        70% 100%,
+        62% 99%,
+        55% 100%,
+        48% 98%,
+        40% 100%,
+        32% 99%,
+        25% 100%,
+        18% 98%,
+        12% 100%,
+        7% 99%,
+        3% 100%,
+        0% 98%
+    );
+    z-index: -1;
+}
+
+.sticker-card:hover {
+    transform: rotate(var(--rotation, 0deg)) translateY(-4px) scale(1.02);
+    box-shadow: var(--shadow-sticker-hover);
+}
+
+/* 贴纸颜色变体 */
+.sticker-card.sticker-pink {
+    background: var(--sticker-pink);
+}
+.sticker-card.sticker-blue {
+    background: var(--sticker-blue);
+}
+.sticker-card.sticker-yellow {
+    background: var(--sticker-yellow);
+}
+.sticker-card.sticker-green {
+    background: var(--sticker-green);
+}
+.sticker-card.sticker-mint {
+    background: var(--sticker-green);
+}
+.sticker-card.sticker-purple {
+    background: var(--sticker-purple);
+}
+.sticker-card.sticker-orange {
+    background: var(--sticker-orange);
+}
+
+@layer components {
+    /* ========== 和纸胶带 ========== */
+    .washi-tape {
+        @apply relative inline-block px-4 py-1;
+        background: var(--tape-pink);
+        transform: rotate(var(--tape-rotation, -2deg));
+        box-shadow: var(--shadow-tape);
+    }
+
+    .washi-tape::before,
+    .washi-tape::after {
+        content: "";
+        @apply absolute top-0 bottom-0 w-1;
+        background: inherit;
+        filter: brightness(0.95);
+    }
+
+    .washi-tape::before {
+        left: -2px;
+        clip-path: polygon(100% 0, 100% 100%, 0 90%, 0 10%);
+    }
+
+    .washi-tape::after {
+        right: -2px;
+        clip-path: polygon(0 0, 0 100%, 100% 90%, 100% 10%);
+    }
+
+    .washi-tape.tape-pink {
+        background: var(--tape-pink);
+    }
+    .washi-tape.tape-blue {
+        background: var(--tape-blue);
+    }
+    .washi-tape.tape-yellow {
+        background: var(--tape-yellow);
+    }
+    .washi-tape.tape-mint {
+        background: var(--tape-mint);
+    }
+    .washi-tape.tape-purple {
+        background: var(--tape-purple);
+    }
+
+    /* 胶带条纹效果 */
+    .washi-tape.striped {
+        background: repeating-linear-gradient(
+            90deg,
+            var(--tape-pink) 0px,
+            var(--tape-pink) 4px,
+            rgba(255, 255, 255, 0.5) 4px,
+            rgba(255, 255, 255, 0.5) 8px
+        );
+    }
+
+    /* ========== 图钉装饰 ========== */
+    .push-pin {
+        @apply absolute w-5 h-5 rounded-full;
+        background: radial-gradient(
+            circle at 30% 30%,
+            #fff 0%,
+            var(--pin-red) 50%,
+            #c0392b 100%
+        );
+        box-shadow:
+            0 2px 4px rgba(0, 0, 0, 0.3),
+            inset 0 -1px 2px rgba(0, 0, 0, 0.2);
+        z-index: 10;
+    }
+
+    .push-pin::after {
+        content: "";
+        @apply absolute w-1 h-3 left-1/2 top-full -translate-x-1/2;
+        background: linear-gradient(180deg, #888 0%, #666 100%);
+        border-radius: 0 0 1px 1px;
+    }
+
+    .push-pin.pin-yellow {
+        background: radial-gradient(
+            circle at 30% 30%,
+            #fff 0%,
+            var(--pin-yellow) 50%,
+            #d4a700 100%
+        );
+    }
+
+    .push-pin.pin-blue {
+        background: radial-gradient(
+            circle at 30% 30%,
+            #fff 0%,
+            var(--pin-blue) 50%,
+            #2980b9 100%
+        );
+    }
+
+    .push-pin.pin-green {
+        background: radial-gradient(
+            circle at 30% 30%,
+            #fff 0%,
+            var(--pin-green) 50%,
+            #27ae60 100%
+        );
+    }
+
+    /* ========== 回形针装饰 ========== */
+    .paper-clip {
+        @apply absolute w-6 h-10;
+        border: 2px solid var(--clip-gold);
+        border-radius: 10px 10px 0 0;
+        border-bottom: none;
+        transform: rotate(var(--clip-rotation, 15deg));
+    }
+
+    .paper-clip::before {
+        content: "";
+        @apply absolute w-4 h-6 left-1/2 top-2 -translate-x-1/2;
+        border: 2px solid var(--clip-gold);
+        border-radius: 6px 6px 0 0;
+        border-bottom: none;
+    }
+
+    /* ========== 拍立得相框 ========== */
+    .polaroid {
+        @apply relative p-2 pb-12;
+        background: white;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        transform: rotate(var(--rotation, -2deg));
+        transition: all 0.3s ease;
+    }
+
+    .polaroid:hover {
+        transform: rotate(var(--rotation, -2deg)) scale(1.05);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    /* .polaroid-image 样式已移至组件内部 */
+
+    /* .polaroid-caption 样式已移至组件内部 */
+
+    /* ========== 便签纸 ========== */
+    .sticky-note {
+        @apply relative p-4;
+        background: var(--sticker-yellow);
+        box-shadow:
+            2px 2px 5px rgba(0, 0, 0, 0.1),
+            inset 0 -40px 40px -40px rgba(0, 0, 0, 0.05);
+        transform: rotate(var(--rotation, 1deg));
+        transition: all 0.3s ease;
+    }
+
+    .sticky-note::before {
+        content: "";
+        @apply absolute top-0 left-0 right-0 h-6;
+        background: linear-gradient(
+            180deg,
+            rgba(0, 0, 0, 0.03) 0%,
+            transparent 100%
+        );
+    }
+
+    .sticky-note:hover {
+        transform: rotate(var(--rotation, 1deg)) translateY(-3px);
+        box-shadow: 4px 6px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    /* ========== 手账按钮 ========== */
+    .btn-sticker {
+        @apply relative px-6 py-3 font-bold transition-all duration-300 inline-flex items-center justify-center gap-2;
+        background: var(--sticker-pink);
+        border: 2px dashed var(--text-light);
+        border-radius: 8px;
+        color: var(--text-primary);
+        transform: rotate(-1deg);
+    }
+
+    .btn-sticker:hover {
+        transform: rotate(0deg) scale(1.05);
+        background: #ffd6e0;
+        box-shadow: var(--shadow-sticker);
+    }
+
+    .btn-sticker:active {
+        transform: rotate(0deg) scale(0.98);
+    }
+
+    /* 主要按钮 */
+    .btn-primary {
+        @apply relative px-6 py-3 font-bold transition-all duration-300 inline-flex items-center justify-center gap-2;
+        background: linear-gradient(135deg, #ffb6c1 0%, #ff91a4 100%);
+        border-radius: 25px;
+        color: white;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        box-shadow:
+            0 4px 0 #e8909d,
+            0 6px 15px rgba(255, 145, 164, 0.3);
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow:
+            0 6px 0 #e8909d,
+            0 10px 25px rgba(255, 145, 164, 0.4);
+    }
+
+    .btn-primary:active {
+        transform: translateY(2px);
+        box-shadow:
+            0 2px 0 #e8909d,
+            0 4px 10px rgba(255, 145, 164, 0.3);
+    }
+
+    .btn-primary:disabled {
+        background: linear-gradient(135deg, #d1d5db 0%, #9ca3af 100%);
+        box-shadow:
+            0 4px 0 #9ca3af,
+            0 6px 15px rgba(156, 163, 175, 0.3);
+        cursor: not-allowed;
+        opacity: 0.7;
+    }
+
+    .btn-primary:disabled:hover {
+        transform: none;
+        box-shadow:
+            0 4px 0 #9ca3af,
+            0 6px 15px rgba(156, 163, 175, 0.3);
+    }
+
+    /* 次要按钮 */
+    .btn-secondary {
+        @apply relative px-5 py-2.5 font-bold transition-all duration-300 inline-flex items-center justify-center gap-2;
+        background: white;
+        border: 2px solid var(--tape-pink);
+        border-radius: 20px;
+        color: var(--text-primary);
+    }
+
+    .btn-secondary:hover {
+        background: var(--sticker-pink);
+        transform: scale(1.03);
+    }
+
+    /* 图标按钮 */
+    .btn-icon {
+        @apply w-11 h-11 rounded-full flex items-center justify-center transition-all duration-200;
+        background: white;
+        border: 2px solid var(--tape-pink);
+        color: var(--text-primary);
+    }
+
+    .btn-icon:hover {
+        background: var(--sticker-pink);
+        transform: scale(1.1) rotate(5deg);
+    }
+
+    /* 小号按钮 */
+    .btn-sm {
+        @apply px-4 py-2 text-sm;
+    }
+
+    .btn-primary.btn-sm {
+        box-shadow:
+            0 3px 0 #e8909d,
+            0 4px 10px rgba(255, 145, 164, 0.3);
+    }
+
+    .btn-secondary.btn-sm {
+        @apply px-3 py-1.5;
+    }
+
+    /* ========== 输入框 ========== */
+    .input-sticker {
+        @apply w-full px-4 py-3 transition-all duration-300;
+        background: white;
+        border: 2px dashed var(--text-light);
+        border-radius: 8px;
+        color: var(--text-primary);
+    }
+
+    .input-sticker::placeholder {
+        color: var(--text-light);
+    }
+
+    .input-sticker:focus {
+        outline: none;
+        border-style: solid;
+        border-color: var(--tape-pink);
+        background: var(--sticker-pink);
+        box-shadow: 0 0 0 4px rgba(255, 182, 193, 0.2);
+    }
+
+    /* ========== 分隔线 - 和纸胶带风格 ========== */
+    .divider-tape {
+        @apply relative h-4 my-6;
+        background: repeating-linear-gradient(
+            90deg,
+            var(--tape-mint) 0px,
+            var(--tape-mint) 10px,
+            transparent 10px,
+            transparent 12px
+        );
+        transform: rotate(-0.5deg);
+    }
+
+    /* ========== 标签 ========== */
+    .tag-sticker {
+        @apply inline-flex items-center gap-1 px-3 py-1 text-sm;
+        background: var(--sticker-blue);
+        border-radius: 15px;
+        color: var(--text-secondary);
+        transform: rotate(-2deg);
+    }
+
+    /* ========== 页面容器 ========== */
+    .page-container {
+        @apply relative min-h-screen w-screen;
+        background: var(--bg-cream);
+    }
+
+    .page-content {
+        @apply relative z-10;
+    }
+
+    /* ========== 可爱卡片样式 ========== */
+    .cute-card {
+        @apply relative p-5;
+        background: var(--bg-card);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-card);
+        border: 2px solid rgba(255, 200, 180, 0.3);
+        transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .cute-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-card-hover);
+    }
+
+    .cute-card-pink {
+        background: linear-gradient(135deg, #fff5f7 0%, #ffecf0 100%);
+        border-color: rgba(255, 180, 200, 0.4);
+    }
+
+    .cute-card-blue {
+        background: linear-gradient(135deg, #f5faff 0%, #ecf5ff 100%);
+        border-color: rgba(180, 200, 255, 0.4);
+    }
+
+    .cute-card-yellow {
+        background: linear-gradient(135deg, #fffcf5 0%, #fff8e8 100%);
+        border-color: rgba(255, 220, 150, 0.4);
+    }
+
+    /* ========== 时钟卡片样式 ========== */
+    .clock-card {
+        @apply relative py-4 px-8;
+        background: linear-gradient(135deg, #fff8e8 0%, #ffeed8 100%);
+        border-radius: 50px;
+        border: 3px solid rgba(255, 200, 150, 0.4);
+        box-shadow: 0 4px 20px rgba(200, 150, 100, 0.15);
+    }
+
+    /* ========== 返回按钮（登录页专用） ========== */
+    .login-back-btn {
+        @apply fixed top-5 left-5 z-50;
+    }
+
+    .login-back-btn-inner {
+        @apply w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300;
+        background: white;
+        border: 3px solid var(--tape-pink);
+        color: var(--text-primary);
+        box-shadow: var(--shadow-sticker);
+    }
+
+    .login-back-btn-inner:hover {
+        transform: scale(1.1) rotate(-10deg);
+        background: var(--sticker-pink);
+    }
+
+    /* ========== GIF 展示框 ========== */
+    .gif-frame {
+        @apply relative inline-block p-2;
+        background: white;
+        border: 3px solid var(--tape-pink);
+        border-radius: 12px;
+        box-shadow: var(--shadow-sticker);
+    }
+
+    .gif-frame::before {
+        content: "🎀";
+        @apply absolute -top-3 -right-2 text-lg;
+    }
+
+    .gif-frame img {
+        @apply rounded-lg;
+    }
+
+    /* ========== 晃动动画 ========== */
+    .wiggle {
+        animation: wiggle 0.5s ease-in-out;
+    }
+
+    @keyframes wiggle {
+        0%,
+        100% {
+            transform: rotate(var(--rotation, 0deg));
+        }
+        25% {
+            transform: rotate(calc(var(--rotation, 0deg) + 3deg));
+        }
+        75% {
+            transform: rotate(calc(var(--rotation, 0deg) - 3deg));
+        }
+    }
+
+    /* 持续轻微晃动 */
+    .float-gentle {
+        animation: float-gentle 3s ease-in-out infinite;
+    }
+
+    @keyframes float-gentle {
+        0%,
+        100% {
+            transform: translateY(0) rotate(var(--rotation, 0deg));
+        }
+        50% {
+            transform: translateY(-5px)
+                rotate(calc(var(--rotation, 0deg) + 1deg));
+        }
+    }
+
+    /* 星星闪烁 */
+    .sparkle {
+        animation: sparkle 1.5s ease-in-out infinite;
+    }
+
+    @keyframes sparkle {
+        0%,
+        100% {
+            opacity: 1;
+            transform: scale(1);
+        }
+        50% {
+            opacity: 0.6;
+            transform: scale(0.8);
+        }
+    }
+
+    /* ========== 装饰元素 ========== */
+    .deco-star {
+        @apply absolute text-2xl;
+        animation: sparkle 2s ease-in-out infinite;
+        animation-delay: var(--delay, 0s);
+    }
+
+    .deco-heart {
+        @apply absolute text-xl;
+        animation: float-gentle 2.5s ease-in-out infinite;
+        animation-delay: var(--delay, 0s);
+    }
+
+    /* ========== 表单样式 ========== */
+    .form-item {
+        @apply mb-5;
+    }
+
+    .form-label {
+        @apply block text-sm font-bold mb-2;
+        color: var(--text-primary);
+    }
+
+    .form-hint {
+        @apply mt-1.5 text-xs;
+        color: var(--text-light);
+    }
+
+    /* ========== 空状态 ========== */
+    .empty-state {
+        @apply text-center py-12;
+    }
+
+    .empty-state-icon {
+        @apply w-24 h-24 mx-auto mb-4;
+    }
+
+    .empty-state-text {
+        color: var(--text-light);
+    }
+}
+
+/* ========== 响应式调整 ========== */
+@media (max-width: 640px) {
+    .sticker-card {
+        transform: rotate(0deg) !important;
+    }
+
+    .polaroid {
+        transform: rotate(0deg) !important;
+    }
+
+    /* 移动端按钮尺寸优化 */
+    .btn-primary {
+        @apply px-4 py-2.5 text-sm;
+        box-shadow:
+            0 3px 0 #e8909d,
+            0 4px 10px rgba(255, 145, 164, 0.3);
+    }
+
+    .btn-secondary {
+        @apply px-3 py-2 text-sm;
+    }
+
+    .btn-icon {
+        @apply w-9 h-9;
+    }
+
+    /* 移动端输入框优化 */
+    .input-sticker {
+        @apply px-3 py-2.5 text-sm;
+    }
+
+    /* 移动端表单优化 */
+    .form-item {
+        @apply mb-4;
+    }
+
+    .form-label {
+        @apply text-sm mb-1.5;
+    }
+
+    /* 移动端卡片优化 */
+    .cute-card {
+        @apply p-3;
+    }
+}
+
+/* 超小屏幕优化（<400px） */
+@media (max-width: 400px) {
+    .btn-primary,
+    .btn-secondary {
+        @apply px-3 py-2 text-xs;
+    }
+
+    .btn-sm {
+        @apply px-2.5 py-1.5 text-xs;
+    }
+}
+
+/* ========== 打印样式 ========== */
+@media print {
+    .login-back-btn,
+    .dock-nav {
+        display: none !important;
+    }
+}
+
+/* ========== 页面过渡动画 ========== */
+
+/* 淡入淡出 - 简洁平滑 */
+.page-fade-enter-active,
+.page-fade-leave-active {
+    transition:
+        opacity 0.2s ease,
+        transform 0.2s ease;
+}
+
+.page-fade-enter-from {
+    opacity: 0;
+    transform: translateY(8px);
+}
+
+.page-fade-enter-to,
+.page-fade-leave-from {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.page-fade-leave-to {
+    opacity: 0;
+    transform: translateY(-8px);
+}
+
+/* 翻页效果 - 可选 */
+.page-flip-enter-active {
+    animation: flip-in 0.5s ease-out;
+}
+
+.page-flip-leave-active {
+    animation: flip-out 0.3s ease-in;
+}
+
+@keyframes flip-in {
+    0% {
+        opacity: 0;
+        transform: perspective(1000px) rotateY(-10deg) translateX(50px);
+    }
+    100% {
+        opacity: 1;
+        transform: perspective(1000px) rotateY(0) translateX(0);
+    }
+}
+
+@keyframes flip-out {
+    0% {
+        opacity: 1;
+        transform: perspective(1000px) rotateY(0) translateX(0);
+    }
+    100% {
+        opacity: 0;
+        transform: perspective(1000px) rotateY(10deg) translateX(-50px);
+    }
+}
+
+/* 缩放弹入效果 - 仅用于模态框等组件，不用于页面 */
+.modal-scale-enter-active {
+    animation: modal-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.modal-scale-leave-active {
+    animation: modal-out 0.2s ease-in;
+}
+
+@keyframes modal-in {
+    0% {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes modal-out {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+}
+
+/* ========== 背景过渡动画 ========== */
+.bg-transition {
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bg-fade-enter-active,
+.bg-fade-leave-active {
+    transition: opacity 0.8s ease;
+}
+
+.bg-fade-enter-from,
+.bg-fade-leave-to {
+    opacity: 0;
+}
+
+/* ========== 通用过渡效果 ========== */
+.slide-fade-enter-active {
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.slide-fade-leave-active {
+    transition: all 0.2s ease-in;
+}
+
+.slide-fade-enter-from {
+    opacity: 0;
+    transform: translateY(-10px);
+}
+
+.slide-fade-leave-to {
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+/* 列表交错动画 */
+.list-enter-active {
+    transition: all 0.3s ease-out;
+}
+
+.list-leave-active {
+    transition: all 0.2s ease-in;
+    position: absolute;
+}
+
+.list-enter-from {
+    opacity: 0;
+    transform: translateX(-15px);
+}
+
+.list-leave-to {
+    opacity: 0;
+    transform: translateX(15px);
+}
+
+.list-move {
+    transition: transform 0.3s ease;
+}
