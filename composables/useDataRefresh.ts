@@ -10,6 +10,7 @@ export type DataType =
     | "moods" // 心情
     | "wishes" // 待办/愿望
     | "places" // 想去哪
+    | "bucket" // 小事清单
     | "anniversaries" // 纪念日
     | "orders" // 干饭记录
     | "wallpapers" // 壁纸
@@ -31,6 +32,7 @@ const refreshVersions = reactive<Record<DataType, number>>({
     moods: 0,
     wishes: 0,
     places: 0,
+    bucket: 0,
     anniversaries: 0,
     orders: 0,
     wallpapers: 0,

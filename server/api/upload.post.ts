@@ -10,6 +10,7 @@ const ALLOWED_CATEGORIES = [
     "messages",
     "places",
     "orders",
+    "bucket",
     "common"
 ];
 

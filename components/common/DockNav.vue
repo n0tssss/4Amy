@@ -115,6 +115,7 @@ const moreNavItems = [
     { path: "/mood", icon: "💭", label: "心情" },
     { path: "/todo/places", icon: "📍", label: "想去哪" },
     { path: "/todo/wishes", icon: "⭐", label: "待办" },
+    { path: "/todo/bucket", icon: "✅", label: "小事" },
     { path: "/announcements", icon: "📢", label: "公告" }
 ];
 

@@ -19,6 +19,7 @@ const publicGet = new Set([
     "/api/todos",
     "/api/wish-categories",
     "/api/diary-categories",
+    "/api/bucket",
 ]);
 const publicDetailGet = /^\/api\/(?:photos|diaries|announcements)\/[^/]+$/;
 

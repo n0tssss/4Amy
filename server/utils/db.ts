@@ -629,6 +629,23 @@ function initTables(db: Database.Database) {
     )
   `);
 
+    // ==================== 小事清单表 ====================
+    db.exec(`
+    CREATE TABLE IF NOT EXISTS bucket_items (
+      id TEXT PRIMARY KEY,
+      title TEXT NOT NULL,
+      description TEXT,
+      status TEXT DEFAULT 'pending',
+      completedAt TEXT,
+      completedNote TEXT,
+      completedPhotos TEXT DEFAULT '[]',
+      sortOrder INTEGER DEFAULT 0,
+      userId TEXT NOT NULL,
+      createdAt TEXT NOT NULL,
+      updatedAt TEXT NOT NULL
+    )
+  `);
+
     // ==================== 统一点赞表 ====================
     // 合并所有类型的点赞记录，支持登录用户和访客
     db.exec(`

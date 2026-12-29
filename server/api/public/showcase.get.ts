@@ -307,6 +307,13 @@ export default defineEventHandler(async () => {
         };
     });
 
+    // 小事清单（最多 6 条，按状态和排序显示）
+    const bucketItems = db
+        .prepare(
+            "SELECT id, title, status, completedAt FROM bucket_items ORDER BY status ASC, sortOrder ASC, createdAt DESC LIMIT 6"
+        )
+        .all();
+
     return success({
         daysTogether,
         photos,
@@ -319,6 +326,7 @@ export default defineEventHandler(async () => {
         places,
         anniversaries,
         diaryCount,
-        recentDiaries
+        recentDiaries,
+        bucketItems
     });
 });

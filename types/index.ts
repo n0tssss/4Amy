@@ -112,6 +112,27 @@ export interface CreateWishRequest {
     isMilestone?: boolean;
 }
 
+// ==================== 小事清单 ====================
+export interface BucketItem {
+    id: string;
+    title: string;
+    description: string | null;
+    status: "pending" | "completed";
+    completedAt: string | null;
+    completedNote: string | null;
+    completedPhotos: string[];
+    sortOrder: number;
+    userId: string;
+    user?: User;
+    createdAt: string;
+    updatedAt: string;
+}
+
+export interface CreateBucketItemRequest {
+    title: string;
+    description?: string;
+}
+
 // ==================== 菜谱分类相关 ====================
 export interface RecipeCategory {
     id: string;
