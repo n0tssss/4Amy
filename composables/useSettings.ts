@@ -1,8 +1,8 @@
 import type { AppSettings } from "~/types";
 import { siteConfig } from "~/config/site.config";
 
-// 从配置文件生成默认设置
-const settings = ref<AppSettings>({
+// 从配置文件生成默认设置（不会被 SSR 请求之间共享）
+const DEFAULT_SETTINGS: AppSettings = {
     // 基础设置
     love_start_date: siteConfig.love.startDate,
     site_title: siteConfig.site.title,
@@ -43,12 +43,17 @@ const settings = ref<AppSettings>({
     seo_description: siteConfig.seo.description,
     seo_keywords: siteConfig.seo.keywords,
     seo_theme_color: siteConfig.seo.themeColor
-});
-
-const isLoaded = ref(false);
-const isLoading = ref(false);
+};
 
 export function useSettings() {
+    // Nuxt state is per-request and serialized to the client, so SSR HTML and
+    // the first client render always use the same settings.
+    const settings = useState<AppSettings>("site-settings", () => ({
+        ...DEFAULT_SETTINGS
+    }));
+    const isLoaded = useState<boolean>("site-settings-loaded", () => false);
+    const isLoading = useState<boolean>("site-settings-loading", () => false);
+
     // 加载设置
     async function loadSettings(forceReload = false) {
         if (!forceReload && (isLoaded.value || isLoading.value)) return settings.value;
