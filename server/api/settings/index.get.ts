@@ -8,11 +8,11 @@ interface DbSetting {
     updatedAt: string;
 }
 
-export default defineEventHandler(async (event) => {
-    requireAuth(event);
+export default defineEventHandler(async () => {
     const settingsList = findAll<DbSetting>("settings");
 
-    // 只返回站点外观与内容设置，不暴露账号或其它内部数据。
+    // 匿名页面也需要读取站点外观；这里只返回白名单中的展示设置，
+    // 账号、授权及旧通知凭据不在白名单内。PUT 修改仍要求登录。
     const settings: Record<string, string> = {};
     for (const s of settingsList) {
         if (ALLOWED_SETTING_KEYS.has(s.key)) settings[s.key] = s.value;

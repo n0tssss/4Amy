@@ -4,7 +4,9 @@ import { getCurrentUser } from "../utils/jwt";
 const publicGet = new Set([
     "/api/public/showcase",
     "/api/public/anniversaries",
-    "/api/avatar",
+    "/api/auth/me",
+    "/api/settings",
+    "/api/moods",
     "/api/stickers",
     "/api/wallpapers",
     "/api/albums",
@@ -22,6 +24,7 @@ const publicGet = new Set([
     "/api/bucket",
 ]);
 const publicDetailGet = /^\/api\/(?:photos|diaries|announcements)\/[^/]+$/;
+const publicAvatarGet = /^\/api\/avatar\/[1-9][0-9]{4,11}$/;
 
 // 访客可提交的轻量交互；具体处理函数仍做字段校验、权限判断和限流。
 const publicPost = new Set([
@@ -38,7 +41,7 @@ export default defineEventHandler((event) => {
     const path = rawPath.replace(/\/+$/, "") || "/";
     if (!path.startsWith("/api/")) return;
 
-    if (event.method === "GET" && (publicGet.has(path) || publicDetailGet.test(path))) return;
+    if (event.method === "GET" && (publicGet.has(path) || publicDetailGet.test(path) || publicAvatarGet.test(path))) return;
     if (event.method === "POST" && (publicPost.has(path) || publicPostAction.test(path))) return;
 
     const user = getCurrentUser(event);

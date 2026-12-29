@@ -1,6 +1,6 @@
 import { findById } from "~/server/utils/db";
 import { getCurrentUser } from "~/server/utils/jwt";
-import { success, error } from "~/server/utils/response";
+import { success } from "~/server/utils/response";
 
 interface DbUser {
     id: string;
@@ -16,15 +16,13 @@ interface DbUser {
 export default defineEventHandler(async (event) => {
     const payload = getCurrentUser(event);
 
-    if (!payload) {
-        return error("UNAUTHORIZED", "请先登录", 401);
-    }
+    // A session probe is part of normal anonymous page loading; a missing or
+    // stale session is not an HTTP error and should not log 401s in DevTools.
+    if (!payload) return success(null);
 
     const user = findById<DbUser>("users", payload.userId);
 
-    if (!user) {
-        return error("USER_NOT_FOUND", "用户不存在", 404);
-    }
+    if (!user) return success(null);
 
     return success({
         id: user.id,

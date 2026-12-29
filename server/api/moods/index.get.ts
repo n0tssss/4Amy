@@ -1,5 +1,5 @@
 import { getDb, findAll, findById } from "~/server/utils/db";
-import { success, requireAuth } from "~/server/utils/response";
+import { success } from "~/server/utils/response";
 
 interface DbMood {
     id: string;
@@ -19,8 +19,6 @@ interface DbUser {
 }
 
 export default defineEventHandler(async (event) => {
-    requireAuth(event);
-
     const query = getQuery(event);
     const userId = query.userId as string | undefined;
 

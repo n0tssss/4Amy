@@ -11,6 +11,8 @@ export default defineEventHandler(async (event) => {
         return await fetchQQAvatar(qq, signal);
     } catch {
         setResponseHeader(event, "Cache-Control", "no-store");
-        throw createError({ statusCode: 404, message: "头像不可用" });
+        // <img> requests should degrade to a local sticker rather than log a
+        // failed network response when a QQ avatar is unavailable.
+        return sendRedirect(event, "/maltese/xiaobai/小白开心2.gif", 302);
     }
 });

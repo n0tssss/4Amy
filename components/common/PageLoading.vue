@@ -65,6 +65,17 @@ const progress = ref(0);
 
 // 模拟加载进度
 let progressInterval: NodeJS.Timeout | null = null;
+let fallbackTimer: ReturnType<typeof setTimeout> | null = null;
+let hideTimer: ReturnType<typeof setTimeout> | null = null;
+let finished = false;
+
+function onWindowLoad() {
+    if (fallbackTimer) {
+        clearTimeout(fallbackTimer);
+        fallbackTimer = null;
+    }
+    hideTimer = setTimeout(finishLoading, props.minDuration || 300);
+}
 
 onMounted(() => {
     // 开始进度动画
@@ -75,37 +86,40 @@ onMounted(() => {
     }, 200);
 
     // 监听页面加载完成
-    const checkReady = () => {
-        if (document.readyState === "complete") {
-            finishLoading();
-        }
-    };
-
     if (document.readyState === "complete") {
         // 已经加载完成，但给一个最小显示时间
-        setTimeout(finishLoading, props.minDuration || 800);
+        hideTimer = setTimeout(finishLoading, props.minDuration || 800);
     } else {
-        window.addEventListener("load", () => {
-            setTimeout(finishLoading, props.minDuration || 300);
-        });
+        window.addEventListener("load", onWindowLoad, { once: true });
+        // 大体积动画图片或外部字体不应让加载遮罩一直挡住页面。
+        fallbackTimer = setTimeout(
+            finishLoading,
+            Math.max(props.minDuration || 800, 3000)
+        );
     }
 });
 
 function finishLoading() {
+    if (finished) return;
+    finished = true;
+    if (fallbackTimer) clearTimeout(fallbackTimer);
     if (progressInterval) {
         clearInterval(progressInterval);
     }
     progress.value = 100;
 
-    setTimeout(() => {
+    hideTimer = setTimeout(() => {
         isLoading.value = false;
     }, 300);
 }
 
 onUnmounted(() => {
+    if (fallbackTimer) clearTimeout(fallbackTimer);
+    if (hideTimer) clearTimeout(hideTimer);
     if (progressInterval) {
         clearInterval(progressInterval);
     }
+    window.removeEventListener("load", onWindowLoad);
 });
 </script>
 

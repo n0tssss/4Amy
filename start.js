@@ -122,6 +122,9 @@ function main() {
 
     // 启动后默认只监听本机。NITRO_ 是当前 Nitro 版本的构建产物读取前缀。
     const options = { ...process.env, HOST: process.env.HOST || '127.0.0.1' };
+    // SSR renders dates and greetings; keep the server's default timezone aligned
+    // with the intended audience (browser in China) unless TZ is set explicitly.
+    options.TZ ||= 'Asia/Shanghai';
     options.NITRO_JWT_SECRET ||= options.JWT_SECRET;
     options.NITRO_GOLDEN_PASSWORD ||= options.GOLDEN_PASSWORD;
     options.NITRO_WHITE_PASSWORD ||= options.WHITE_PASSWORD;

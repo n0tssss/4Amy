@@ -106,59 +106,17 @@ export default defineNuxtConfig({
             ]
         },
         workbox: {
-            // SSR 模式不使用 navigateFallback（页面是动态生成的）
-            // navigateFallback: '/',
+            // 页面由 Nitro 动态 SSR；不要生成指向未预缓存 HTML 的导航回退。
+            navigateFallback: null,
+            cleanupOutdatedCaches: true,
             // 缓存静态资源（排除大文件目录和动态页面）
             globPatterns: ['**/*.{js,css,png,gif,svg,ico,webp,woff,woff2}'],
             // 排除壁纸目录（文件太大，不适合预缓存）
             globIgnores: ['**/wallpaper/**', '**/server/**', '**/*.html'],
             // 增加单文件大小限制到 5MB
             maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
-            // 运行时缓存策略
-            runtimeCaching: [
-                {
-                    // 页面导航 - 网络优先（SSR 页面）
-                    urlPattern: ({ request }) => request.mode === 'navigate',
-                    handler: 'NetworkFirst',
-                    options: {
-                        cacheName: 'pages-cache',
-                        expiration: {
-                            maxEntries: 50,
-                            maxAgeSeconds: 60 * 60 * 24 // 1天
-                        },
-                        networkTimeoutSeconds: 3
-                    }
-                },
-                {
-                    // API 请求 - 网络优先
-                    urlPattern: /^https?:\/\/.*\/api\/.*/i,
-                    handler: 'NetworkFirst',
-                    options: {
-                        cacheName: 'api-cache',
-                        expiration: {
-                            maxEntries: 100,
-                            maxAgeSeconds: 60 * 60 // 1小时
-                        }
-                    }
-                },
-                {
-                    // 图片 - 缓存优先
-                    urlPattern: /\.(?:png|jpg|jpeg|gif|svg|webp)$/i,
-                    handler: 'CacheFirst',
-                    options: {
-                        cacheName: 'image-cache',
-                        expiration: {
-                            maxEntries: 200,
-                            maxAgeSeconds: 60 * 60 * 24 * 30 // 30天
-                        }
-                    }
-                }
-            ]
-        },
-        // 开发环境也启用（方便测试）
-        devOptions: {
-            enabled: true,
-            type: 'module'
+            // 只预缓存版本化静态资源；不缓存 SSR HTML、API 响应或带权限的图片。
+            runtimeCaching: []
         }
     },
 
