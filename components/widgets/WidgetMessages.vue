@@ -84,7 +84,7 @@ function formatTime(dateStr: string) {
     if (diff < 3600000) return `${Math.floor(diff / 60000)}分钟前`;
     if (diff < 86400000) return `${Math.floor(diff / 3600000)}小时前`;
     if (diff < 604800000) return `${Math.floor(diff / 86400000)}天前`;
-    return date.toLocaleDateString();
+    return date.toLocaleDateString("zh-CN");
 }
 
 // 监听留言数据刷新
